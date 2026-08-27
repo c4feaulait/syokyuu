@@ -1,0 +1,27 @@
+{
+  "name": "astro-blog",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run watch-images\" \"astro dev\"",
+    "watch-images": "node bin/watch-images.js",
+    "convert-images": "node bin/convert-images.js",
+    "build": "npm run convert-images && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^6.3.8",
+    "microcms-js-sdk": "^3.4.0",
+    "sass": "^1.100.0"
+  },
+  "devDependencies": {
+    "chokidar": "^5.0.0",
+    "concurrently": "^10.0.4",
+    "glob": "^13.0.6",
+    "sharp": "^0.35.3"
+  }
+}

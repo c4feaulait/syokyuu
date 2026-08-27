@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import image1 from "../images/image5.jpg";
+---
+
+<header class="header">
+  <p class="site-title">Daily Leaves</p>
+  <button type="button" class="hamburger"></button>
+  <div class="hamburger-menu">
+    <p lang="en" class="hamburger-menu__text">
+      Memories <span>into</span>the Leaves
+    </p>
+    <p class="hamburger-menu__desc">
+      Memories grow beautifully, one leaf at a time, always, as each small
+      moment turns into something lasting, gentle, and full of warmth you can
+      return to again and again.
+    </p>
+
+    <figure class="hamburger-menu__image">
+      <Image src={image1} alt="" loading="eager" />
+    </figure>
+  </div>
+</header>
+
+<script>
+document.addEventListener("click", (e) => {
+  if (!(e.target instanceof Element)) return;
+
+  const button = e.target.closest(".hamburger");
+  if (!button) return;
+
+  const menu = document.querySelector(".hamburger-menu");
+  if (!menu) return;
+
+  button.classList.toggle("is-open");
+  menu.classList.toggle("is-open");
+});
+</script>
